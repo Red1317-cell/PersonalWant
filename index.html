@@ -199,6 +199,12 @@ body.ro .rmv,body.ro .tick,body.ro .qo,body.ro .qs button,body.ro #addBtn,body.r
 .gp .vin{width:100%;max-width:120px}.gp small{font-weight:600}
 body.ro .vin{pointer-events:none;border-color:transparent;background:none}
 .hrow{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}
+.offer{flex:1 1 280px;max-width:440px;margin:0;padding:10px 14px;border:1px solid #00d8ff55;border-radius:14px;background:#00d8ff0d;box-shadow:0 0 14px -6px #00d8ff;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.offer b{color:#00d8ff}.offer .dc{font-weight:800;color:#fff;background:#5865f2;padding:1px 8px;border-radius:6px;box-shadow:0 0 10px -2px #5865f2;white-space:nowrap}
+.pick{display:block;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.pick+.gsel{margin-top:6px}
+#grpNew{margin-top:6px}
+.legal{max-width:1100px;margin:40px auto 28px;padding:18px 20px 4px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.55}
+.legal p{margin:0 0 12px}.legal b{color:var(--ink)}.legal a{color:#00d8ff}
 .grand{display:grid;grid-template-columns:auto;line-height:1.15;padding:10px 18px;border-radius:16px;background:linear-gradient(135deg,#7a1410,#e0442f 60%,#f39a3d);color:#fff;box-shadow:0 8px 24px #0006}
 .grand .gl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .grand .gv{font-size:26px;font-weight:900}
@@ -215,14 +221,14 @@ body.ro .sin{pointer-events:none}
 </style>
 <header>
   <div>
-    <div class="hrow"><h1>Want list</h1><button id="addBtn" class="addb">+ Add card</button><button id="ghBtn" class="btn ghb" hidden>Sign in</button><div id="grand" class="grand" aria-live="polite"><span class="gl">All lists · still to buy</span><span class="gv">€0</span><span class="gs"></span></div></div>
-    <div class="gsel"><select id="game" aria-label="Game"></select></div>
+    <div class="hrow"><h1>TCG want/buy lists</h1><button id="addBtn" class="addb">+ Add card</button><button id="ghBtn" class="btn ghb" hidden>Sign in</button><div id="grand" class="grand" aria-live="polite"><span class="gl">All lists · still to buy</span><span class="gv">€0</span><span class="gs"></span></div><p class="offer"><b>Personal buy list.</b> Prices are a guide: they can change with your offer, the quantity and condition of the cards, and when they were priced. Send me an offer on Discord: <span class="dc">red6453</span></p></div>
+    <label class="pick" for="game">Pick a TCG:</label><div class="gsel"><select id="game"></select></div>
     <p class="gnote" id="gnote"></p>
   </div>
   <div class="tally">
     <div><b id="nTotal">0</b><span>cards</span></div>
     <div><b id="nAlt">0</b><span id="nAltL">promos</span></div>
-    <div><b id="nGot">0</b><span>found</span></div>
+    <div><b id="nGot">0</b><span>reserved</span></div>
   </div>
 </header>
 <div class="mix"><div class="bar" id="bar"></div></div>
@@ -231,6 +237,12 @@ body.ro .sin{pointer-events:none}
 <p id="sync" hidden></p>
 
 <main id="list"></main>
+<footer class="legal">
+<p><b>Personal, non-commercial page.</b> This is a private collector's want/buy list made for personal use. Nothing is sold or paid for on this site; offers are discussed privately on Discord.</p>
+<p><b>Not affiliated.</b> This page is fan-made and is not affiliated with, endorsed or sponsored by any publisher. Azuki, Yu-Gi-Oh!, Magic: The Gathering, Pokémon, Flesh and Blood, Riftbound, One Piece Card Game, Digimon Card Game, Gundam Card Game, Weiß Schwarz, Shaman King, Huntik and Naruto Mythos, and all card names, images and logos, are trademarks or copyrights of their respective owners. Card images are shown only to identify the cards wanted.</p>
+<p><b>Prices.</b> Prices are guides gathered from public listings and sales (TCGplayer, eBay, Cardmarket figures via <a href="https://scryfall.com" rel="noopener">Scryfall</a>, and sales in the official Azuki Discord group) or set by me. They are not offers and may be out of date.</p>
+<p><b>Credits.</b> Page code written for this list by Patrik Vincek with the help of Claude (Anthropic); no third-party code libraries are used. Font: <a href="https://fonts.google.com/specimen/Zen+Kaku+Gothic+New" rel="noopener">Zen Kaku Gothic New</a> by Yoshimichi Ohira, SIL Open Font License 1.1, served by Google Fonts. Hosted on GitHub Pages. Card data and images: their publishers.</p>
+</footer>
 
 <section id="prices">
   <h2>Prices</h2>
@@ -255,8 +267,8 @@ body.ro .sin{pointer-events:none}
 <dialog id="fm"><form id="ff" method="dialog" novalidate><h3 id="fmT">Add a card</h3><div class="fg">
 <label class="w">Card name<input name="n" required autocomplete="off"></label>
 <label class="w">Picture<input name="img" type="file" accept="image/*"></label><img id="fprev" alt="" hidden>
-<label>Set ID<input name="s" list="dlSet" autocomplete="off"></label>
-<label>Section in the gallery<input name="grp" list="dlGrp" autocomplete="off"></label>
+<label>Set ID<input name="s" autocomplete="off" spellcheck="false" placeholder="Type any set ID, e.g. RA05-EN124"></label>
+<label>Section in the gallery<select name="grpSel" id="grpSel"></select><input name="grp" id="grpNew" autocomplete="off" placeholder="Name of the new section" hidden></label>
 <label>Version<input name="v" list="dlVer" autocomplete="off" placeholder="Regular, Alt art, Foil…"></label>
 <label>Rarity<input name="rar" list="dlRar" autocomplete="off"></label>
 <label>Edition<select name="ed"><option value="">—</option><option value="1st">1st Edition</option><option value="LE">Limited Edition</option><option value="Unl">Unlimited</option></select></label>
@@ -311,7 +323,7 @@ const PRICES={"huntik-0-10":{"eu":["€3.00 · your price",""],"us":["",""],"src
 const PAL=["#ff2f5b","#00d8ff","#ff8a1f","#b34dff","#3dff8b","#ffd21f","#ff3fc8","#4d7dff","#c8d2e0"];
 const ACC={azuki:"#e0442f",huntik:"#c9a24a",op:"#d23b3b",weiss:"#6f8fd8",rift:"#c9a24a",gundam:"#4f9be0",sk:"#e0782f",mtg:"#7fae4a",ygo:"#d4b347",fab:"#c8492f",pkm:"#e8c33a",digi:"#3f8fe0",naruto:"#f08a2a"};
 const YRO=["Ghost","Starlight","Ultimate","Quarter Century","Secret","Ultra","Super","Token","Japanese / OCG"];
-const GM={azuki:{name:"Azuki TCG · The Gate",note:"Alt arts, Gates and event promos. Prices from eBay (USA).",cards:azCards,usOnly:1}};
+const GM={azuki:{name:"Azuki TCG · The Gate",note:"Alt arts, Gates and event promos. Prices from eBay (USA), corrected using sales in the official Azuki Discord group.",cards:azCards,usOnly:1}};
 for(const k in GAMES)GM[k]=GAMES[k];
 const ORDER=["azuki","ygo","mtg","pkm","fab","rift","op","digi","gundam","weiss","sk","huntik","naruto"];
 const LANGG=new Set(["huntik","ygo","pkm"]),EDG=new Set(["ygo","pkm"]);
@@ -486,14 +498,15 @@ const fm=$("fm"),ff=$("ff");let editing=null,imgBlob=null;
 function dl(id,list){$(id).innerHTML=[...new Set(list.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
 function openForm(u){editing=u||null;imgBlob=null;ff.reset();$("fprev").hidden=true;$("fmsg").textContent="";
 const c=u?ALL.find(x=>x.u===u):null;$("fmT").textContent=c?`Edit ${c.n}`:`Add a card to ${GM[gk].name}`;$("fdel").hidden=!(c&&c.added);
-dl("dlGrp",groups());dl("dlSet",ALL.map(c=>c.s));dl("dlVer",ALL.map(c=>c.v));dl("dlRar",ALL.map(c=>c.rar).concat(gk==="ygo"?YRO.map(r=>r+" Rare"):[]));dl("dlLang",["ENG","DEU","JPN","FRA","ITA","SPA","ENG/DEU"].concat(ALL.map(c=>c.lang)));
+const GS=$("grpSel");GS.innerHTML=groups().map(g=>`<option>${esc(g)}</option>`).join("")+`<option value="__new">+ New section…</option>`;$("grpNew").hidden=true;dl("dlVer",ALL.map(c=>c.v));dl("dlRar",ALL.map(c=>c.rar).concat(gk==="ygo"?YRO.map(r=>r+" Rare"):[]));dl("dlLang",["ENG","DEU","JPN","FRA","ITA","SPA","ENG/DEU"].concat(ALL.map(c=>c.lang)));
 const F=ff.elements;
-if(c){F.n.value=c.n;F.s.value=c.s||"";F.grp.value=c.grp||"";F.v.value=c.v||"";F.rar.value=c.rar||"";F.ed.value=c.ed||"";F.lang.value=c.lang||"ENG";F.cond.value=COND[c.cond]?c.cond:"NM";
+if(c){F.n.value=c.n;F.s.value=c.s||"";F.grp.value=c.grp||"";GS.value=c.grp||"__new";if(GS.value==="__new"){$("grpNew").hidden=false;$("grpNew").value=c.grp||""}F.v.value=c.v||"";F.rar.value=c.rar||"";F.ed.value=c.ed||"";F.lang.value=c.lang||"ENG";F.cond.value=COND[c.cond]?c.cond:"NM";
 F.qty.value=c.qty||1;F.foil.checked=!!c.foil;F.promo.checked=!!c.promo;F.note.value=c.note||"";F.mby.checked=tag(c,"mby");F.exp.checked=tag(c,"exp");
 F.peu.value=(c.pr.eu||[""])[0]||"";F.pus.value=(c.pr.us||[""])[0]||"";if(c.f){$("fprev").src=c.f;$("fprev").hidden=false}}
-else{F.grp.value=filt!=="all"?filt:(groups()[0]||"");F.lang.value="ENG";F.cond.value="NM";F.qty.value=1}
+else{F.grp.value=filt!=="all"?filt:(groups()[0]||"");GS.value=F.grp.value;F.lang.value="ENG";F.cond.value="NM";F.qty.value=1}
 fm.showModal();F.n.focus()}
 $("addBtn").addEventListener("click",()=>openForm(null));
+$("grpSel").addEventListener("change",e=>{const n=$("grpNew");if(e.target.value==="__new"){n.hidden=false;n.value="";n.focus()}else{n.hidden=true;n.value=e.target.value}});
 $("fcancel").addEventListener("click",()=>fm.close());
 ff.elements.img.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{imgBlob=await shrink(f);$("fprev").src=URL.createObjectURL(imgBlob);$("fprev").hidden=false}catch(_){$("fmsg").textContent="That picture could not be read."}});
 function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const w=Math.min(380,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);cv.toBlob(b=>b?res(Object.assign(b,{ar:w/h})):rej(),"image/jpeg",.86)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
