@@ -319,7 +319,7 @@ async function ghLoad(){try{if(GH.token){const r=await ghApi("/contents/"+GH.fil
 function ghQueue(){if(!GH.on||!GH.token)return;dirty=true;clearTimeout(GH.t);GH.t=setTimeout(ghSave,1500)}
 async function ghSave(){if(GH.busy){GH.again=true;return}GH.busy=true;dirty=false;const body=JSON.stringify({state:SV,added:dbAdded||ADDED,savedAt:new Date().toISOString()},null,1);
 try{for(let i=0;i<2;i++){const r=await ghApi("/contents/"+GH.file,{method:"PUT",body:JSON.stringify({message:"Update want list",content:b64(body),branch:"main",...(GH.sha?{sha:GH.sha}:{})})});
-if(r.ok){GH.sha=(await r.json()).content.sha;note("");break}if(r.status===409||r.status===422){const g=await ghApi("/contents/"+GH.file+"?ref=main&t="+Date.now());GH.sha=g.ok?(await g.json()).sha:null;continue}if(r.status===401||r.status===403){note("Your GitHub sign-in no longer works. Sign in again to keep saving.");break}throw 0}}catch(e){note("Saving to GitHub failed; changes are kept in this browser and will be sent with the next change.")}
+if(r.ok){GH.sha=(await r.json()).content.sha;note("");break}if(r.status===409||r.status===422){const g=await ghApi("/contents/"+GH.file+"?ref=main&t="+Date.now());GH.sha=g.ok?(await g.json()).sha:null;continue}if(r.status===401||r.status===403||r.status===404){note("GitHub refused to save ("+r.status+"). Check that the token has Contents: Read and write for "+GH.repo+", then sign in again.");break}throw 0}}catch(e){note("Saving to GitHub failed; changes are kept in this browser and will be sent with the next change.")}
 GH.busy=false;if(GH.again){GH.again=false;ghSave()}}
 async function ghUpload(blob,u){const data=(await toData(blob)).split(",")[1];const path="images/"+u+".jpg";const r=await ghApi("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Add card image",content:data,branch:"main"})});if(!r.ok)throw new Error("image upload failed");return "https://raw.githubusercontent.com/"+GH.owner+"/"+GH.repo+"/main/"+path}
 function persist(){ss("wantGot",SV.got);ss("wantRm",SV.RM);ss("wantTags",SV.TG);ss("wantQty",SV.QT);ss("wantEdit",SV.ED);
@@ -497,7 +497,7 @@ $("ghBtn").addEventListener("click",()=>{if(GH.token){if(confirm("Sign out on th
 $("ghCancel").addEventListener("click",()=>$("ghDlg").close());
 $("ghForm").addEventListener("submit",async e=>{e.preventDefault();const t=$("ghTok").value.trim();if(!t)return;$("ghMsg").textContent="Checking…";
 try{const r=await fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+t}});const j=r.ok?await r.json():null;
-if(!j||!(j.permissions&&j.permissions.push)){$("ghMsg").textContent="This token can't write to "+GH.repo+". Check that it has Contents: Read and write for this repository.";return}
+if(!j){$("ghMsg").textContent=r.status===401?"GitHub did not accept this token. Copy it again (it starts with github_pat_).":"This token can't see "+GH.repo+". Check that the token has access to this repository.";return}
 GH.token=t;ss("ghToken",t);$("ghDlg").close();roMode();await ghLoad();draw();drawP()}catch(_){$("ghMsg").textContent="Could not reach GitHub. Try again."}});
 /* online sync */
 (async()=>{try{if(GH.on)return;if(!window.claude||!claude.use)return;db=await claude.use("db");if(!db)return;assets=await claude.use("assets");
