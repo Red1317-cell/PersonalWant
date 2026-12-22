@@ -203,6 +203,12 @@ body.ro .vin{pointer-events:none;border-color:transparent;background:none}
 .offer b{color:#00d8ff}.offer .dc{font-weight:800;color:#fff;background:#5865f2;padding:1px 8px;border-radius:6px;box-shadow:0 0 10px -2px #5865f2;white-space:nowrap}
 .pick{display:block;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.pick+.gsel{margin-top:6px}
 #grpNew{margin-top:6px}
+.rsd{width:min(560px,94vw)}.rsl{max-height:60vh;overflow:auto;margin:12px 0;display:grid;gap:6px}
+.rsi{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:44px}
+.rsi:has(input:checked){border-color:#00d8ff;box-shadow:0 0 10px -4px #00d8ff}
+.rsi input{width:20px;height:20px;accent-color:#00d8ff;flex:none}.rsi img,.rsn{width:40px;height:56px;object-fit:cover;border-radius:4px;flex:none;background:var(--line)}
+.rsi span{display:flex;flex-direction:column;min-width:0}.rsi small{color:var(--mute);font-size:12px}
+.rsd .dact{flex-wrap:wrap}
 .legal{max-width:1100px;margin:40px auto 28px;padding:18px 20px 4px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.55}
 .legal p{margin:0 0 12px}.legal b{color:var(--ink)}.legal a{color:#00d8ff}
 .grand{display:grid;grid-template-columns:auto;line-height:1.15;padding:10px 18px;border-radius:16px;background:linear-gradient(135deg,#7a1410,#e0442f 60%,#f39a3d);color:#fff;box-shadow:0 8px 24px #0006}
@@ -282,6 +288,7 @@ body.ro .sin{pointer-events:none}
 </div><p id="fmsg" role="status"></p><div class="dact"><button type="button" id="fdel" class="btn warn" hidden>Delete card</button><button type="button" id="fcancel" class="btn">Cancel</button><button type="submit" id="fsave" class="btn warn">Save</button></div></form>
 <datalist id="dlSet"></datalist><datalist id="dlGrp"></datalist><datalist id="dlVer"></datalist><datalist id="dlRar"></datalist><datalist id="dlLang"></datalist></dialog>
 <dialog id="ghDlg" class="cfm"><form id="ghForm" novalidate><h3>Sign in to edit</h3><p>Paste your GitHub token for PersonalWant. It stays on this device only.</p><label class="ghl">Token<input id="ghTok" type="password" autocomplete="current-password" spellcheck="false"></label><p id="ghMsg" role="status"></p><div class="dact"><button type="button" id="ghCancel" class="btn">Cancel</button><button type="submit" class="btn warn">Sign in</button></div></form></dialog>
+<dialog id="rsDlg" class="cfm rsd"><h3>Put cards back on the list</h3><p>Tick the removed cards you want back.</p><div id="rsList" class="rsl"></div><div class="dact"><button type="button" id="rsAll" class="btn">Select all</button><button type="button" id="rsNo" class="btn">Cancel</button><button type="button" id="rsGo" class="btn warn" disabled>Restore selected</button></div></dialog>
 <dialog id="cfm" class="cfm"><h3>Remove card?</h3><p id="cfmP"></p><div class="dact"><button id="cfmNo" class="btn">Keep it</button><button id="cfmYes" class="btn warn">Remove</button></div></dialog>
 <script>
 {
@@ -491,7 +498,12 @@ function askRemove(id){const c=ALL.find(x=>x.u===id);pend=id;$("cfmP").textConte
 $("cfmNo").addEventListener("click",()=>{pend=null;cfm.close()});
 $("cfmYes").addEventListener("click",()=>{if(pend){SV.RM[pend]=1;persist()}pend=null;cfm.close();if(dlg.open)dlg.close();refresh()});
 $("drm").addEventListener("click",()=>askRemove(dlg.dataset.id));
-$("restore").addEventListener("click",()=>{ALL.forEach(c=>delete SV.RM[c.u]);persist();refresh()});
+function rsCount(){const n=$("rsList").querySelectorAll("input:checked").length;$("rsGo").disabled=!n;$("rsGo").textContent=n?`Restore ${n} card${n>1?"s":""}`:"Restore selected"}
+$("restore").addEventListener("click",()=>{const R=ALL.filter(c=>SV.RM[c.u]);$("rsList").innerHTML=R.map(c=>`<label class="rsi"><input type="checkbox" value="${esc(c.u)}">${c.f?`<img src="${esc(c.f)}" alt="" loading="lazy">`:"<span class=\"rsn\"></span>"}<span><b>${esc(c.n)}</b><small>${esc([c.s,c.v,c.grp].filter(Boolean).join(" · "))}</small></span></label>`).join("");$("rsAll").textContent="Select all";rsCount();$("rsDlg").showModal()});
+$("rsList").addEventListener("change",rsCount);
+$("rsAll").addEventListener("click",()=>{const b=[...$("rsList").querySelectorAll("input")],on=b.some(i=>!i.checked);b.forEach(i=>i.checked=on);$("rsAll").textContent=on?"Select none":"Select all";rsCount()});
+$("rsNo").addEventListener("click",()=>$("rsDlg").close());
+$("rsGo").addEventListener("click",()=>{$("rsList").querySelectorAll("input:checked").forEach(i=>delete SV.RM[i.value]);persist();$("rsDlg").close();refresh()});
 gs.addEventListener("change",()=>{gk=gs.value;mk=null;setupGame(false);scrollTo({top:0})});
 /* add / edit form */
 const fm=$("fm"),ff=$("ff");let editing=null,imgBlob=null;
