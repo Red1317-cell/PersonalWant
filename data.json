@@ -35,7 +35,8 @@
    "az-deck-spice": 1,
    "az-deck-hokuto": 1,
    "az-deck-soryu": 1,
-   "az-deck-torrent": 1
+   "az-deck-torrent": 1,
+   "az-deck-miragefrog": 1
   },
   "TG": {
    "23": {
@@ -902,5 +903,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-25T08:44:42.639Z"
+ "savedAt": "2026-12-25T09:13:32.927Z"
 }
