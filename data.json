@@ -102,7 +102,9 @@
    "29": 0,
    "31": 0,
    "09": 4,
-   "az-deck-hokuto": 4
+   "az-deck-hokuto": 4,
+   "az-deck-tenshin": 7,
+   "az-deck-woodenfish": 3
   },
   "ED": {
    "10": {
@@ -891,5 +893,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-25T01:08:03.556Z"
+ "savedAt": "2026-12-25T01:08:07.307Z"
 }
