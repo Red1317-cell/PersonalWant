@@ -27,7 +27,8 @@
    "09": 1,
    "08": 1,
    "07": 1,
-   "az-deck-offduty": 1
+   "az-deck-offduty": 1,
+   "az-deck-collateral": 1
   },
   "TG": {
    "23": {
@@ -893,5 +894,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-25T01:08:34.403Z"
+ "savedAt": "2026-12-25T01:08:40.662Z"
 }
