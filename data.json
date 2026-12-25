@@ -103,7 +103,8 @@
    "31": 0,
    "09": 4,
    "az-deck-hokuto": 4,
-   "az-deck-tenshin": 4
+   "az-deck-tenshin": 4,
+   "az-deck-scarlett": 2
   },
   "ED": {
    "10": {
@@ -892,5 +893,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-25T01:08:17.202Z"
+ "savedAt": "2026-12-25T01:08:34.403Z"
 }
