@@ -32,7 +32,8 @@
    "az-deck-scarlett": 1,
    "az-deck-brawler": 1,
    "az-deck-stalking": 1,
-   "az-deck-spice": 1
+   "az-deck-spice": 1,
+   "az-deck-hokuto": 1
   },
   "TG": {
    "23": {
@@ -898,5 +899,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-25T08:43:55.582Z"
+ "savedAt": "2026-12-25T08:44:04.211Z"
 }
