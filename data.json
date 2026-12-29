@@ -948,9 +948,13 @@
    "ygo-ocg-bewd": {
     "val": 777,
     "vd": "29 Dec 2026"
+   },
+   "ygo-ocg-svfdu": {
+    "val": 7,
+    "vd": "29 Dec 2026"
    }
   }
  },
  "added": [],
- "savedAt": "2026-12-29T16:19:44.419Z"
+ "savedAt": "2026-12-29T16:19:51.363Z"
 }
