@@ -973,9 +973,13 @@
    "chaotic-blazvatan": {
     "val": 15,
     "vd": "29 Dec 2026"
+   },
+   "chaotic-xield": {
+    "val": 35,
+    "vd": "29 Dec 2026"
    }
   }
  },
  "added": [],
- "savedAt": "2026-12-29T16:21:30.741Z"
+ "savedAt": "2026-12-29T16:21:34.353Z"
 }
