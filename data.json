@@ -116,6 +116,10 @@
    "az-deck-gintonika": {
     "mby": false,
     "exp": false
+   },
+   "ygo-ocg-bewd": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -947,7 +951,11 @@
    },
    "ygo-ocg-bewd": {
     "val": 777,
-    "vd": "29 Dec 2026"
+    "vd": "29 Dec 2026",
+    "cond": "NM",
+    "qty": 1,
+    "foil": 0,
+    "promo": 0
    },
    "ygo-ocg-svfdu": {
     "val": 7,
@@ -956,5 +964,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-29T16:19:51.363Z"
+ "savedAt": "2026-12-29T16:20:26.384Z"
 }
