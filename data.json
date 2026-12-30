@@ -1006,9 +1006,13 @@
    "ygo-w2-resoul": {
     "val": 7,
     "vd": "30 Dec 2026"
+   },
+   "ygo-w2-majestic": {
+    "val": 20,
+    "vd": "30 Dec 2026"
    }
   }
  },
  "added": [],
- "savedAt": "2026-12-30T20:35:39.538Z"
+ "savedAt": "2026-12-30T20:35:57.050Z"
 }
