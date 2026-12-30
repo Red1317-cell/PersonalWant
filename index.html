@@ -407,6 +407,54 @@ const YP="https://ms.yugipedia.com/";
 ["svfdh","Starving Venom Fusion Dragon","INOV-JP038","Ghost","Holographic Rare (OCG ghost)","0/04/StarvingVenomFusionDragon-INOV-JP-HGR.png",.683,"$32 sold","€30 est.",{}],
 ["exod","Exodia the Forbidden One","PG-65","Secret","Secret Rare · Phantom God","e/e7/ExodiatheForbiddenOne-PG-JP-ScR.jpg",.687,"$34–75 sold","€32–70 est.",{}]
 ].forEach(([k,n,s,grp,v,img,ar,us,eu,x])=>GAMES.ygo.cards.push({u:"ygo-ocg-"+k,f:YP+img,ar,n,s,grp,v,lang:"JPN",cond:"Front OK",...x,...chE(us,eu)}));
+const euOf=us=>us.replace(/\$([\d.]+)(?:–([\d.]+))?/,(m,a,b)=>"€"+Math.round(a*0.9342*100)/100+(b?"–"+Math.round(b*0.9342*100)/100:"")).replace(/ sold.*| market.*/," est.");
+const EBI={sleeves:["1gsAAOSwAx1kNfJJ",.75],binders:["Ve8AAeSwPKBqtMIr",1],tins:["60QAAOSw545oMcjv",1],haunted:["FmYAAeSwFG1qDhGi",1.3],stins:["kkYAAOSw2-VoMccV",1.15],sboost:["Qj8AAOSwIpJjC2m6",.75]};
+const PH=(t,sub,col)=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14161c"/><stop offset="1" stop-color="#0a0b0f"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".25"/></linearGradient></defs><rect width="420" height="600" rx="22" fill="url(#g)"/><rect x="14" y="14" width="392" height="572" rx="14" fill="none" stroke="${col}" stroke-opacity=".55" stroke-width="2"/><rect x="40" y="250" width="120" height="6" rx="3" fill="url(#a)"/><text x="40" y="225" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="${col}">${sub.toUpperCase()}</text>${t.map((l,i)=>`<text x="40" y="${300+i*40}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#f2efe8">${l}</text>`).join("")}<text x="40" y="550" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#8b8f99">No photo · any copy welcome</text></svg>`);
+[["solemn","Solemn Judgment","RA02-EN075","Quarter Century","Quarter Century Secret Rare","8/80/SolemnJudgment-RA02-EN-QCScR-1E.png",.685,1,"$13.80 market",{ed:"1st"}],
+["terror","Speedroid Terrortop","MP24-EN040","Quarter Century","Quarter Century Secret Rare","7/72/SpeedroidTerrortop-MP24-EN-QCScR-1E.png",.68,2,"$1.97 market",{ed:"1st"}],
+["dharc","Dharc the Dark Charmer, Gloomy","RA03-EN048","Quarter Century","Quarter Century Secret Rare","8/83/DharctheDarkCharmerGloomy-RA03-EN-QCScR-1E.png",.681,1,"$19.46 market",{ed:"1st"}],
+["whirl","Black Whirlwind","RA03-EN219","Platinum Secret","Platinum Secret Rare","a/a6/BlackWhirlwind-RA03-EN-PlScR-1E.png",.678,3,"$2.03 market",{ed:"1st"}],
+["sage","Sage with Eyes of Blue","RA04-EN266","Platinum Secret","Platinum Secret Rare","8/82/SagewithEyesofBlue-RA04-EN-PlScR-1E.png",.682,2,"$4.66 market",{ed:"1st"}],
+["lsdrag","Lightsworn Dragonling","MP25-EN066","Secret","Prismatic Secret Rare","0/05/LightswornDragonling-MP25-EN-PScR-1E.png",.68,1,"$2.75 market",{ed:"1st"}],
+["maliss","Maliss card (any cheap one)","e.g. ALIN-EN023","Secret","Secret Rare","3/33/MalissPMarchHare-ALIN-EN-ScR-1E.png",.677,1,"$14.58 market",{tags:["mby"],note:"something small · any cheap Maliss Secret"}],
+["tuning","Tuning","MP24-EN055","Secret","Prismatic Secret Rare · alt art","1/1a/Tuning-MP24-EN-PScR-1E.png",.683,1,"$2.49 market",{ed:"1st"}],
+["revsyn","Revolution Synchron","MP24-EN090","Secret","Prismatic Secret Rare","4/4b/RevolutionSynchron-MP24-EN-PScR-1E.png",.68,1,"$3.79 market",{ed:"1st"}],
+["neosw","Elemental HERO Shining Neos Wingman","MP24-EN062","Secret","Prismatic Secret Rare","1/19/ElementalHEROShiningNeosWingman-MP24-EN-PScR-1E.png",.683,1,"$7.44 market",{ed:"1st"}],
+["deadend","Evil HERO Dead-End Prison","SUDA-EN002","Secret","Secret Rare","2/21/EvilHERODeadEndPrison-SUDA-EN-ScR-1E.png",.683,1,"$4.23 market",{ed:"1st"}],
+["gallis","Gallis the Star Beast","LCGX-EN041","Secret","Secret Rare","8/82/GallistheStarBeast-LCGX-EN-ScR-UE.png",.678,3,"$2.48 market",{ed:"1st",note:"1st edition"}],
+["dep","Double Evolution Pill","BLLR-EN028","Secret","Secret Rare","2/24/DoubleEvolutionPill-BLLR-EN-ScR-1E.png",.683,1,"$1.95 market",{ed:"1st"}],
+["brd","Black Rose Dragon","CT05-EN003","Secret","Secret Rare","4/45/BlackRoseDragon-CT05-EN-ScR-LE.png",.681,1,"$17.96 market",{ed:"LE"}],
+["leftarm","Left Arm Offering","RA04-EN086","Secret","Secret Rare","d/d0/LeftArmOffering-RA04-EN-ScR-1E.png",.681,2,"$0.16 market",{ed:"1st"}],
+["hare","Bujingi Hare","LVAL-EN030","Super","Super Rare","5/5e/BujingiHare-LVAL-EN-SR-1E.png",.685,1,"$2.60 market",{ed:"1st"}],
+["majestic","Majestic Dragon","SOVR-EN001","Super","Super Rare","b/b4/MajesticDragon-SOVR-EN-SR-1E.png",.684,1,"$4.21 market",{ed:"1st",note:"no edge wear"}],
+["ogre","Ghost Ogre & Snow Rabbit","MAGO-EN009","Gold","Premium Gold Rare · v1 standard art","2/2e/GhostOgreSnowRabbit-MAGO-EN-PGR-1E.png",.689,1,"$3.91–4.83 market",{ed:"1st"}],
+["gambler","Sand Gambler","AST-069","Common","Common","0/05/SandGambler-AST-NA-C-1E.png",.69,1,"$0.21 market",{ed:"1st"}],
+["repair","Morphtronic Repair Unit","RGBT-EN054","Common","Common","1/15/MorphtronicRepairUnit-RGBT-EN-C-1E.png",.69,3,"$0.51 market",{ed:"1st",lang:"ENG/GER"}],
+["boarden","Morphtronic Boarden","CRMS-EN017","Common","Common","8/8c/MorphtronicBoarden-CRMS-EN-C-1E.png",.69,3,"$0.42 market",{ed:"1st",lang:"ENG/GER"}],
+["vacuum","Morphtronic Vacuumen","TSHD-EN017","Common","Common","8/8e/MorphtronicVacuumen-TSHD-EN-C-1E.png",.69,1,"$0.10 market",{ed:"1st",lang:"ENG/GER"}],
+["accel","Morphtronic Accelerator","CSOC-EN050","Common","Rare","8/89/MorphtronicAccelerator-CSOC-EN-R-1E.png",.679,1,"$0.68 market",{ed:"1st",lang:"ENG/GER"}],
+["yzchiwen","Chiwen, Light of the Yang Zing","DUEA-EN032","Yang Zing core","Ultra Rare","0/0e/ChiwenLightoftheYangZing-DUEA-EN-UR-1E.png",.692,3,"$4.14 market",{ed:"1st",note:"original print · mostly NM"}],
+["yzsuanni","Suanni, Fire of the Yang Zing","DUEA-EN028","Yang Zing core","Super Rare","0/0e/SuanniFireoftheYangZing-DUEA-EN-SR-1E.png",.69,3,"$0.87 market",{ed:"1st",note:"original print · mostly NM"}],
+["yztaotie","Taotie, Shadow of the Yang Zing","NECH-EN031","Yang Zing core","Super Rare","3/32/TaotieShadowoftheYangZing-NECH-EN-SR-1E.png",.687,3,"$0.12 market",{ed:"1st",note:"original print · mostly NM"}],
+["yzbaxia","Baxia, Brightness of the Yang Zing","DUEA-EN051","Yang Zing core","Secret Rare · Extra Deck","a/a5/BaxiaBrightnessoftheYangZing-DUEA-EN-ScR-1E.png",.687,2,"$1.34 market",{ed:"1st",note:"original print · mostly NM"}],
+["raging","Odd-Eyes Raging Dragon","RATE-JP048","Ghost","Holographic Rare (OCG ghost)","9/90/OddEyesRagingDragon-RATE-JP-HGR.png",.685,1,"$38–85 sold",{lang:"JPN"}],
+["firewall","Firewall Dragon","COTD-JP043","Ghost","Holographic Rare (OCG ghost)","6/61/FirewallDragon-COTD-JP-HGR.png",.684,1,"",{lang:"JPN",note:"no recent sales found"}],
+["rebellion","Odd-Eyes Rebellion Dragon","CORE-JP051","Ghost","Holographic Rare (OCG ghost)","6/6a/OddEyesRebellionDragon-CORE-JP-HGR.png",.686,1,"$18 sold",{lang:"JPN"}],
+["quasar","Cosmic Quasar Dragon","DUNE-JP037","Ghost","Holographic Rare (OCG ghost)","5/5d/CosmicQuasarDragon-DUNE-JP-HGR.png",.691,1,"$3.25–26.99 sold",{lang:"JPN"}],
+["restrict","Thousand-Eyes Restrict","TB-34","Ultimate","Ultimate Rare · Thousand Eyes Bible","0/05/ThousandEyesRestrict-TB-JP-UtR.png",.69,1,"$49–128 sold",{lang:"JPN"}],
+["resoul","Red-Eyes Soul","HC01-JP005","Ultimate","Ultimate Rare · History Archive","d/d1/RedEyesSoul-HC01-JP-UtR.png",.686,1,"$2.35–20.72 sold",{lang:"JPN",tags:["mby"]}]
+].forEach(([k,n,s,grp,v,img,ar,qty,us,x])=>GAMES.ygo.cards.push({u:"ygo-w2-"+k,f:YP+img,ar,n,s,grp,v,qty,lang:"ENG",...x,...chE(us,euOf(us),"30 Dec 2026")}));
+[["sleeves","5D's sleeves","e.g. Majestic Star Dragon or 5D's World Championship (blue/red)","5D's accessories","Sleeves",["5D's","sleeves"],"Accessories","#ffd21f","",{}],
+["binders","5D's binders","e.g. official Crow foil binder","5D's accessories","Binders",["5D's","binders"],"Accessories","#ffd21f","",{}],
+["mats","5D's playmats","accessories","5D's accessories","Playmats",["5D's","playmats"],"Accessories","#ffd21f","",{}],
+["tins","5D's tins (empty)","Leo & Luna, Jack Atlas, Crow, Yusei, Black Rose Dragon, Power Tool Dragon, Ancient Fairy Dragon, Black-Winged Dragon, Stardust Dragon, Sapphire Pegasus, Rainbow Dragon","5D's product · empty","Empty tins",["5D's tins","(empty)"],"Empty product","#b34dff","$5–13 sold",{note:"one of each listed tin",qty:11}],
+["lcbox","5D's Legendary Collection box (empty)","Legendary Collection 5D's","5D's product · empty","Empty box",["Legendary","Collection 5D's"],"Empty product","#b34dff","",{}],
+["haunted","Gold Series: Haunted Mine box (empty)","Gold Series 5: Haunted Mine","5D's product · empty","Empty box",["Haunted Mine","box"],"Empty product","#b34dff","",{}],
+["stins","5D's tins (sealed)","e.g. Ancient Fairy Dragon 2009 tin","5D's product · sealed","Sealed tins",["5D's tins","(sealed)"],"Sealed product","#3dff8b","",{}],
+["sboost","5D's boosters 1st edition (sealed)","e.g. Duelist Pack: Yusei Fudo 1st","5D's product · sealed","1st edition boosters",["5D's boosters","1st edition"],"Sealed product","#3dff8b","",{note:"not searched or heavy"}],
+["sbox","5D's booster boxes 1st edition","sealed","5D's product · sealed","1st edition boxes",["5D's boxes","1st edition"],"Sealed product","#3dff8b","",{}]
+].forEach(([k,n,s,grp,v,t,sub,col,us,x])=>GAMES.ygo.cards.push({u:"ygo-w2-"+k,f:EBI[k]?"https://i.ebayimg.com/images/g/"+EBI[k][0]+"/s-l500.jpg":PH(t,sub,col),ar:EBI[k]?EBI[k][1]:.7,n,s,grp,v,...x,...chE(us,us?euOf(us):"","30 Dec 2026")}));
+GAMES.pkm.cards.push({u:"pkm-w2-perrin",f:"https://tcgplayer-cdn.tcgplayer.com/product/550264_in_600x600.jpg",ar:.716,n:"Perrin",s:"Twilight Masquerade 220/167",grp:"Singles",v:"Special Illustration Rare (alt art)",lang:"ENG",note:"trade",...chE("$123.93 market",euOf("$123.93 market"),"30 Dec 2026")});
 GAMES.ygo.note=(GAMES.ygo.note||"")+" OCG (Japanese) cards: a front in OK condition is enough. Also wanted: classic OCG Ultimate Rares, OCG art panels, and OCG-exclusive rarities of Starving Venom and Red-Eyes.";
 const GM={azuki:{name:"Azuki TCG · The Gate",note:"Alt arts, Gates and event promos. Prices from eBay (USA), corrected using sales in the official Azuki Discord group.",cards:azCards,usOnly:1}};
 for(const k in GAMES)GM[k]=GAMES[k];
