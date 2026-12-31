@@ -53,7 +53,8 @@
    "ygo-w2-hare": 1,
    "naruto-11-19": 1,
    "ygo-w2-rebellion": 1,
-   "ygo-w2-leftarm": 1
+   "ygo-w2-leftarm": 1,
+   "ygo-w2-dep": 1
   },
   "TG": {
    "23": {
@@ -1035,5 +1036,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-31T08:01:29.052Z"
+ "savedAt": "2026-12-31T08:01:37.087Z"
 }
