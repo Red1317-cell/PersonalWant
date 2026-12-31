@@ -124,6 +124,9 @@
    "ygo-ocg-bewd": {
     "mby": false,
     "exp": false
+   },
+   "ygo-ocg-svfdu": {
+    "mby": true
    }
   },
   "QT": {
@@ -1024,5 +1027,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-31T06:35:54.753Z"
+ "savedAt": "2026-12-31T08:00:38.382Z"
 }
