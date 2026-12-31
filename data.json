@@ -127,6 +127,9 @@
    },
    "ygo-ocg-svfdu": {
     "mby": true
+   },
+   "ygo-w2-restrict": {
+    "mby": true
    }
   },
   "QT": {
@@ -1027,5 +1030,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-31T08:00:38.382Z"
+ "savedAt": "2026-12-31T08:00:41.689Z"
 }
