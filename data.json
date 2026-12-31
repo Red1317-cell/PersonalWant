@@ -131,6 +131,9 @@
    },
    "ygo-w2-restrict": {
     "mby": true
+   },
+   "ygo-w2-firewall": {
+    "mby": true
    }
   },
   "QT": {
@@ -1031,5 +1034,5 @@
   }
  },
  "added": [],
- "savedAt": "2026-12-31T08:00:56.232Z"
+ "savedAt": "2026-12-31T08:01:00.096Z"
 }
