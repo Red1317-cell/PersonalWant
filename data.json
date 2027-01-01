@@ -1114,10 +1114,12 @@
     "foil": 0,
     "promo": 0,
     "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-mats.jpg",
-    "ar": 1
+    "ar": 1,
+    "val": 15,
+    "vd": "1 Jan 2027"
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:36:19.275Z"
+ "savedAt": "2027-01-01T12:36:22.962Z"
 }
