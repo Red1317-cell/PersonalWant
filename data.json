@@ -1051,7 +1051,9 @@
     "foil": 0,
     "promo": 0,
     "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-sbox.jpg",
-    "ar": 1
+    "ar": 1,
+    "val": 120,
+    "vd": "1 Jan 2027"
    },
    "ygo-w2-stins": {
     "qty": 1,
@@ -1065,5 +1067,5 @@
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:33:56.843Z"
+ "savedAt": "2027-01-01T12:34:04.031Z"
 }
