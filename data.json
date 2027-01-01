@@ -53,7 +53,8 @@
    "ygo-w2-leftarm": 1,
    "ygo-w2-dep": 1,
    "az-deck-gintonika": 1,
-   "ygo-w2-brd": 1
+   "ygo-w2-brd": 1,
+   "rift-3-13": 1
   },
   "TG": {
    "23": {
@@ -1154,5 +1155,5 @@
   }
  },
  "added": [],
- "savedAt": "2027-01-01T20:25:56.320Z"
+ "savedAt": "2027-01-01T20:28:03.322Z"
 }
