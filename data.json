@@ -150,6 +150,10 @@
    "ygo-w2-lcbox": {
     "mby": false,
     "exp": false
+   },
+   "ygo-w2-mats": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -1104,9 +1108,16 @@
    "ygo-w2-binders": {
     "val": 10,
     "vd": "1 Jan 2027"
+   },
+   "ygo-w2-mats": {
+    "qty": 1,
+    "foil": 0,
+    "promo": 0,
+    "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-mats.jpg",
+    "ar": 1
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:35:45.350Z"
+ "savedAt": "2027-01-01T12:36:19.275Z"
 }
