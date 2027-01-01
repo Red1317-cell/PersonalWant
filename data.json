@@ -161,6 +161,9 @@
    "ygo-w2-yztaotie": {
     "mby": false,
     "exp": false
+   },
+   "pkm-w2-perrin": {
+    "exp": true
    }
   },
   "QT": {
@@ -1156,5 +1159,5 @@
   }
  },
  "added": [],
- "savedAt": "2027-01-01T20:28:06.335Z"
+ "savedAt": "2027-01-01T20:29:06.266Z"
 }
