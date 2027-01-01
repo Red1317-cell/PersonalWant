@@ -1100,9 +1100,13 @@
    "ygo-w2-sleeves": {
     "val": 10,
     "vd": "1 Jan 2027"
+   },
+   "ygo-w2-binders": {
+    "val": 10,
+    "vd": "1 Jan 2027"
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:35:41.845Z"
+ "savedAt": "2027-01-01T12:35:45.350Z"
 }
