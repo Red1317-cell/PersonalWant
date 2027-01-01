@@ -142,6 +142,10 @@
    "ygo-w2-stins": {
     "mby": false,
     "exp": false
+   },
+   "ygo-w2-tins": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -1070,10 +1074,14 @@
    },
    "ygo-w2-tins": {
     "val": 7,
-    "vd": "1 Jan 2027"
+    "vd": "1 Jan 2027",
+    "foil": 0,
+    "promo": 0,
+    "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-tins.jpg",
+    "ar": 1.141
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:34:19.584Z"
+ "savedAt": "2027-01-01T12:34:50.760Z"
 }
