@@ -138,6 +138,10 @@
    "ygo-w2-sbox": {
     "mby": false,
     "exp": false
+   },
+   "ygo-w2-stins": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -1048,9 +1052,16 @@
     "promo": 0,
     "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-sbox.jpg",
     "ar": 1
+   },
+   "ygo-w2-stins": {
+    "qty": 1,
+    "foil": 0,
+    "promo": 0,
+    "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-stins.jpg",
+    "ar": 0.75
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:33:14.096Z"
+ "savedAt": "2027-01-01T12:33:51.748Z"
 }
