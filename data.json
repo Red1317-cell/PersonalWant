@@ -147,7 +147,9 @@
    "az-deck-hokuto": 4,
    "az-deck-tenshin": 4,
    "az-deck-scarlett": 1,
-   "az-deck-gintonika": 1
+   "az-deck-gintonika": 1,
+   "az-deck-spice": 2,
+   "az-deck-haruhi": 1
   },
   "ED": {
    "10": {
@@ -1038,5 +1040,5 @@
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:18:14.010Z"
+ "savedAt": "2027-01-01T12:18:24.717Z"
 }
