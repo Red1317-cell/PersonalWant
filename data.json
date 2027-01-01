@@ -146,6 +146,10 @@
    "ygo-w2-tins": {
     "mby": false,
     "exp": false
+   },
+   "ygo-w2-lcbox": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -1079,9 +1083,16 @@
     "promo": 0,
     "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-tins.jpg",
     "ar": 1.141
+   },
+   "ygo-w2-lcbox": {
+    "qty": 1,
+    "foil": 0,
+    "promo": 0,
+    "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-lcbox.jpg",
+    "ar": 1.727
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:34:50.760Z"
+ "savedAt": "2027-01-01T12:35:16.478Z"
 }
