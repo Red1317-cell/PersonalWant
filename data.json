@@ -134,6 +134,10 @@
    },
    "ygo-w2-firewall": {
     "mby": true
+   },
+   "ygo-w2-sbox": {
+    "mby": false,
+    "exp": false
    }
   },
   "QT": {
@@ -1037,9 +1041,16 @@
    "ygo-w2-neosw": {
     "val": 3,
     "vd": "31 Dec 2026"
+   },
+   "ygo-w2-sbox": {
+    "qty": 1,
+    "foil": 0,
+    "promo": 0,
+    "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-sbox.jpg",
+    "ar": 1
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:18:59.400Z"
+ "savedAt": "2027-01-01T12:33:14.096Z"
 }
