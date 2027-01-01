@@ -1058,10 +1058,12 @@
     "foil": 0,
     "promo": 0,
     "f": "https://raw.githubusercontent.com/Red1317-cell/PersonalWant/main/images/ygo-w2-stins.jpg",
-    "ar": 0.75
+    "ar": 0.75,
+    "val": 150,
+    "vd": "1 Jan 2027"
    }
   }
  },
  "added": [],
- "savedAt": "2027-01-01T12:33:51.748Z"
+ "savedAt": "2027-01-01T12:33:56.843Z"
 }
